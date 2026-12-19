@@ -1,10 +1,11 @@
-
 const mysql = require('mysql2/promise');
 const path = require('path');
 
 require('dotenv').config({
     path: path.resolve(__dirname, '../../.env')
 });
+
+const usarSSL = process.env.DB_SSL === 'true';
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
@@ -13,7 +14,11 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'nexus_db',
 
-    allowPublicKeyRetrieval: true,
+    ssl: usarSSL ? {
+        minVersion: 'TLSv1.2',
+        rejectUnauthorized: true,
+        verifyIdentity: true
+    } : undefined,
 
     waitForConnections: true,
     connectionLimit: 10,
@@ -25,7 +30,7 @@ async function testarConexao() {
 
     try {
         await conexao.query('SELECT 1');
-        console.log('MySQL conectado com sucesso!');
+        console.log('Banco de dados conectado com sucesso!');
     } finally {
         conexao.release();
     }

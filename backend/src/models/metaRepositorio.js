@@ -23,7 +23,11 @@ function consultaMetas(vigentes=false) {
       SELECT m.id,m.titulo,m.tipo,m.valor_meta,DATE_FORMAT(m.data_inicio,'%Y-%m-%d') data_inicio,
         DATE_FORMAT(m.data_fim,'%Y-%m-%d') data_fim,m.arquivada,m.versao,m.criado_em,m.atualizado_em,
         DATE_FORMAT(CURDATE(),'%Y-%m-%d') hoje,COALESCE(SUM(d.valor),0) atual
-      FROM metas_nexus m LEFT JOIN diarios d ON d.tipo=m.tipo AND d.dia BETWEEN m.data_inicio AND LEAST(m.data_fim,CURDATE())
+      FROM metas_nexus m
+LEFT JOIN diarios d
+ON CAST(d.tipo AS CHAR CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci =
+   CAST(m.tipo AS CHAR CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci
+AND d.dia BETWEEN m.data_inicio AND LEAST(m.data_fim,CURDATE())
       ${vigentes?"WHERE m.arquivada=FALSE AND CURDATE() BETWEEN m.data_inicio AND m.data_fim":""}
       GROUP BY m.id,m.titulo,m.tipo,m.valor_meta,m.data_inicio,m.data_fim,m.arquivada,m.versao,m.criado_em,m.atualizado_em
       ORDER BY m.arquivada ASC,m.data_inicio DESC,m.id DESC`;
