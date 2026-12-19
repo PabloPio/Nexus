@@ -1,0 +1,52 @@
+@import './comercial.css';
+.meta-page { min-width:0; }
+.meta-page .com-indicadores { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.meta-filter { margin-bottom:18px; }
+.meta-filter-actions,.meta-selects,.meta-preset { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-filter-actions button { display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:8px 12px; }
+.meta-selects { margin-top:15px; }
+.meta-selects label { display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:12px; color:#62718e; }
+.meta-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
+.meta-card-nexus { background:#fff;border:1px solid #dce3f1;box-shadow:0 10px 30px rgba(27,49,105,.06);border-radius:18px;padding:19px;min-width:0; }
+.meta-card-top { display:flex;align-items:center;gap:11px;min-width:0; }
+.meta-icon { display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:13px;background:#e8efff;color:#2f62e9; }
+.meta-tipo-lucro { color:#07976c;background:#e5f8ef; }.meta-tipo-unidades { color:#6a4ed2;background:#f0edff; }
+.meta-identidade { flex:1;min-width:0;overflow-wrap:anywhere; }
+.meta-identidade small { color:#71809c;font-size:11px; }
+.meta-identidade h3 { color:#111c3b;font-size:16px;margin-top:3px;line-height:1.3; }
+.meta-card-top .stock-badge { flex-shrink:0;font-size:10px; }
+.meta-periodo { display:flex;gap:7px;align-items:center;font-size:12px;color:#65718f;margin-top:15px; }
+.meta-numeros { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 13px; }
+.meta-numeros>div { display:grid;gap:6px;min-width:0; }
+.meta-numeros>div:last-child { text-align:right; }
+.meta-numeros span { font-size:11px;color:#73809b; }
+.meta-numeros strong { color:#101637;font-size:clamp(15px,1.7vw,23px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.meta-negativo { color:#bb3d59!important; }.meta-positivo { color:#098960!important; }
+.meta-bar-label,.meta-card-footer { display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#65718f;margin-bottom:7px; }
+.meta-bar-label strong { color:#2d5ee4; }
+.meta-track { height:10px;border-radius:99px;background:#e8eef9;overflow:hidden; }
+.meta-fill { height:100%;border-radius:99px;background:linear-gradient(90deg,#4b80fd,#2855e8);transition:width .3s ease; }
+.meta-fill-success { background:linear-gradient(90deg,#20bf8a,#069e70); }
+.meta-card-footer { font-size:11px;margin-top:9px;margin-bottom:0; }
+.meta-card-actions { display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid #edf0f6;padding-top:13px;margin-top:16px; }
+.meta-card-actions button { display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:7px 11px; }
+.meta-arquivada { background:#f9faff; }
+.meta-info { border-radius:12px;color:#34558c;background:#edf3ff;border:1px solid #dce7fc;padding:12px;font-size:13px;line-height:1.5; }
+.meta-preset { margin-top:1px; }.meta-preset button { font-size:12px;padding:7px 12px; }
+.meta-empty { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:32px;color:#67748f; }
+.meta-empty svg { color:#3563ed; }.meta-empty h2 { color:#142044;font-size:17px; }.meta-empty p { font-size:13px; }
+.meta-ajuda { font-size:12px;color:#697592;line-height:1.6;margin:18px 0; }
+.meta-dashboard-list { display:grid;gap:10px; }
+.meta-compacto { border-radius:13px;padding:12px;box-shadow:none;background:#f9fbff; }
+.meta-compacto .meta-icon { width:32px;height:32px;border-radius:10px; }
+.meta-compacto .meta-identidade h3 { font-size:13px; }
+.meta-compacto .meta-numeros { margin:10px 0 7px; }
+.meta-compacto .meta-numeros strong { font-size:15px; }
+.meta-compacto .meta-track { height:7px; }
+.meta-compacto .meta-card-footer { font-size:10px; }
+@media(max-width:1200px){.meta-page .com-indicadores{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:800px){.meta-grid{grid-template-columns:1fr;}.meta-numeros strong{font-size:19px;}}
+@media(max-width:550px){.meta-page .com-indicadores{grid-template-columns:1fr;}.meta-selects label{width:100%;}.meta-selects select{width:100%;}.meta-filter-actions{width:100%;}.meta-card-top{flex-wrap:wrap;}.meta-card-top .stock-badge{margin-left:auto;}.meta-card-nexus{padding:14px;}}
+.meta-card-nexus .stock-badge.azul { background:#e8efff;color:#315ccd; }
+.meta-card-nexus .stock-badge.verde { background:#e0f6ec;color:#087c57; }
+.meta-card-nexus .stock-badge.vermelho { background:#fce7eb;color:#b74057; }

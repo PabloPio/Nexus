@@ -1,0 +1,721 @@
+/* Nexus — revisão mobile das páginas internas.
+   Este arquivo é importado por último, após global.css e revisao.css.
+   O menu corrigido no pacote anterior permanece intacto.
+   As adaptações de tela são restritas a screen; impressão/PDF mantém seu CSS. */
+
+/* Elementos extras dos cartões não alteram a apresentação das tabelas no PC. */
+.nx-responsive-cards .nx-card-label {
+  display: none !important;
+}
+.nx-responsive-cards .nx-card-value {
+  display: contents;
+}
+
+@media screen and (max-width: 960px) {
+  .app > .main-content {
+    padding: max(16px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      max(24px, env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px)) !important;
+  }
+
+  .app .main-content :is(
+    .dashboard, .stock-page, .nt-page, .cfg-page, .meta-grid, .cfg-stack,
+    .stock-summary, .com-indicadores, .stats-grid, .painel-grid,
+    .stock-panel, .painel, .stock-form, .stock-form-body, .stock-form-grid,
+    .stock-filtros, .stock-list-header, .stock-panel-head, .com-total,
+    .com-section, .com-editor-anchor, .meta-card-nexus, .wa-composer,
+    .wa-info-panel, .cfg-panel, .cfg-fields, .nt-summary, .nt-panel,
+    .rel-section-head, .rel-chart-wrap, .com-chart, .grafico-vazio
+  ) {
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .app .main-content :is(.stock-form, .cfg-form) fieldset {
+    min-width: 0 !important;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .app .main-content :is(
+    .dashboard-header > div, .stock-panel-head > div, .stock-list-header > div,
+    .stock-summary-card > div, .stock-summary-card h3, .stock-label,
+    .cfg-panel-head > div, .cfg-heading > div, .nt-page-head > div,
+    .wa-heading > div, .meta-identidade, .rel-section-head > div,
+    .rel-group, .cfg-toggle > div, .nt-summary > div > div
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .app .main-content :is(
+    .dashboard-header h1, .cfg-heading h1, .nt-page-head h1
+  ) {
+    font-size: clamp(26px, 5vw, 34px) !important;
+    line-height: 1.17;
+    overflow-wrap: anywhere;
+  }
+
+  .app .main-content :is(
+    .dashboard-subtitulo, .stock-panel-head p, .stock-list-header p,
+    .stock-help, .cfg-help, .cfg-heading p, .nt-page-head p, .rel-note,
+    .wa-note, .meta-ajuda, .auth-feedback
+  ) {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  /* Barra superior: resultados ficam ancorados à barra real, não a uma
+     coordenada fixa que se perde quando a página é rolada. */
+  .app .nt-topbar {
+    display: grid !important;
+    position: relative !important;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 10px;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+  }
+
+  .app .nt-topbar .nx-menu-trigger,
+  .app .nt-topbar .nt-bell {
+    width: 48px !important;
+    height: 48px !important;
+    flex: none;
+    box-sizing: border-box;
+  }
+
+  .app .nt-topbar .nt-search-wrap,
+  .app .nt-topbar .nt-bell-wrap {
+    position: static !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app .nt-topbar .nt-search {
+    height: 48px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 8px;
+    padding: 0 11px;
+  }
+
+  .app .nt-topbar .nt-search > svg {
+    flex: none;
+    width: 18px;
+  }
+
+  .app .nt-topbar .nt-search input {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px !important;
+    text-overflow: ellipsis;
+  }
+
+  .app .nt-topbar .nt-search-results {
+    position: absolute !important;
+    inset: calc(100% + 8px) 0 auto 0 !important;
+    width: auto !important;
+    max-height: min(390px, 58dvh);
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .app .nt-topbar .nt-bell-menu {
+    position: absolute !important;
+    inset: calc(100% + 8px) 0 auto auto !important;
+    width: min(420px, 100%) !important;
+    box-sizing: border-box;
+    max-height: min(520px, 70dvh);
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .app .nt-topbar .nt-result {
+    min-height: 52px;
+    overflow-wrap: anywhere;
+  }
+
+  .app .nt-topbar .nt-result > span,
+  .app .nt-topbar .nt-result :is(strong, small) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-width: 0;
+    font-size: 13px !important;
+    color: inherit;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .app .nt-topbar .nt-result small {
+    color: #68758e !important;
+    font-size: 12px !important;
+  }
+
+  .app .nt-topbar .nt-result > svg { flex: none; }
+  .app .nt-topbar .nt-menu-tools { flex-wrap: wrap; gap: 5px; }
+  .app .nt-topbar .nt-recent { max-height: min(350px, 40dvh); }
+  .app .nt-topbar .nt-icon-button { width: 44px; height: 44px; flex: none; }
+
+  /* Indicadores sem largura mínima herdada e com números legíveis. */
+  .app .stats-grid,
+  .app .stock-summary,
+  .app .com-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 12px !important;
+  }
+
+  .app .main-content :is(.stat-card, .stock-summary-card) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0 !important;
+    max-width: 100%;
+    width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 14px !important;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .app .stat-card > * { min-width: 0; max-width: 100%; }
+  .app .main-content :is(.stat-card, .stock-summary-card) .stat-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex: none;
+    box-sizing: border-box;
+  }
+
+  .app .main-content :is(.stat-card, .stock-summary-card) .stat-icon svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+
+  .app .stock-summary-card h3 {
+    font-size: 13px;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .app .main-content :is(.stat-valor, .stat-value, .stock-summary-card > strong) {
+    font-size: clamp(18px, 4.4vw, 25px) !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.22;
+  }
+
+  .app .stat-card :is(p, small, h2, h3),
+  .app .stock-summary-card small {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+
+  .app .painel-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .app .painel, .app .stock-panel, .app .cfg-panel {
+    padding: 16px !important;
+    border-radius: 17px;
+  }
+
+  .app .painel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .app .main-content :is(.painel-titulo, .stock-panel-head h2, .com-section h3, .rel-section-head h2) svg { flex: none; }
+  .app .alerta { flex-wrap: wrap; gap: 7px; }
+  .app .alerta p { min-width: 0; overflow-wrap: anywhere; }
+  .app .com-dashboard-actions button { min-height: 44px; flex: 1 1 auto; }
+
+  /* Busca, filtros e formulários: alvos de toque e zoom automático de iOS. */
+  .app .main-content :is(.stock-search, .stock-filtros, .stock-filter, .stock-filter select) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .app .stock-search { min-height: 44px; }
+  .app .stock-search > svg { flex: none; }
+  .app .stock-search input,
+  .app .main-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+    font-size: 16px !important;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .app .main-content :is(.stock-label input, .stock-label select, .stock-label textarea, .cfg-field input, .cfg-field select, .com-select) {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .app .main-content input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+
+  .app .main-content input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .app .main-content :is(
+    .btn-primary, .stock-btn-secondary, .stock-icon-btn, .stock-text-button,
+    .cfg-primary, .cfg-tabs button, .stock-move-tabs button, .stock-upload-label,
+    .wa-primary, .wa-secondary, .nt-primary, .nt-link, .nt-tabs button,
+    .nt-pagination button, .nt-see-all, .estorno-btn
+  ) {
+    min-height: 44px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .app .main-content :is(.btn-primary, .stock-btn-secondary, .cfg-primary, .wa-primary, .wa-secondary, .nt-primary, .estorno-btn) {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .app .main-content :is(.btn-primary, .stock-btn-secondary, .cfg-primary, .wa-primary, .wa-secondary, .nt-primary) svg { flex: none; }
+  .app .stock-icon-btn { min-width: 44px !important; width: 44px; height: 44px; padding: 0; }
+  .app .stock-panel-head { flex-wrap: nowrap; gap: 10px; }
+  .app .stock-panel-head > div:first-child { flex: 1 1 0; min-width: 0; }
+  .app .stock-panel-head > button { flex: none; }
+  .app .stock-feedback, .app .cfg-error { flex-wrap: wrap; }
+  .app .stock-feedback button { min-height: 44px; white-space: normal; }
+  .app .stock-form-actions { width: 100%; }
+  .app .stock-photo-field { align-items: stretch; width: 100%; max-width: 192px; margin-inline: auto; }
+  .app .stock-upload-label { display: flex; align-items: center; justify-content: center; }
+  .app .stock-photo-preview { width: 100%; }
+  .app .stock-move-tabs button { flex: 1; justify-content: center; padding: 10px; }
+  .app .stock-move-preview { flex-wrap: wrap; }
+  .app .estorno-box { padding: 14px; }
+  .app .main-content :is(.wa-check, .estorno-check) { min-height: 44px; }
+  .app .main-content :is(.wa-check, .estorno-check) input { width: 20px; height: 20px; flex: none; }
+  .app .stock-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Os relatórios continuam em tabela para comparar colunas e exportar.
+     Só a tabela, e nunca a página inteira, pode rolar horizontalmente. */
+  .app .rel-table-wrap {
+    max-height: min(510px, 65dvh);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+
+  .app .rel-table-wrap::before {
+    content: "Deslize a tabela para ver todas as colunas.";
+    display: block;
+    position: sticky;
+    left: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #65718f;
+    padding: 0 2px 10px;
+  }
+
+  .app .rel-chart-wrap,
+  .app .com-chart {
+    margin-left: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  .app :is(.rel-chart-wrap, .com-chart) .recharts-responsive-container { min-width: 0 !important; max-width: 100% !important; }
+  .app .recharts-default-tooltip { max-width: min(240px, 75vw); white-space: normal !important; overflow-wrap: anywhere; }
+  .app .recharts-legend-wrapper { max-width: 100%; font-size: 11px; }
+  .app .meta-grid { grid-template-columns: minmax(0, 1fr); }
+  .app .meta-card-nexus { overflow-wrap: anywhere; }
+  .app .meta-card-actions button { flex: 1 1 auto; }
+  .app .meta-numeros { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app .wa-composer, .app .wa-info-panel { padding: 16px; box-sizing: border-box; overflow-wrap: anywhere; }
+  .app .wa-composer-head { gap: 10px; }
+  .app .wa-composer-head > .wa-heading { flex: 1 1 0; min-width: 0; }
+  .app .wa-edit-actions { flex-wrap: wrap; }
+  .app .cfg-stack { grid-template-columns: minmax(0, 1fr); }
+  .app .cfg-form { width: 100%; }
+  .app .cfg-profile { width: 100%; min-width: 0; box-sizing: border-box; }
+  .app .cfg-toggle { min-height: 60px; }
+  .app .cfg-toggle input { width: 42px; height: 24px; }
+  .app .cfg-notice, .app .cfg-warning { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .app .nt-summary > div { min-width: 0; box-sizing: border-box; }
+  .app .nt-item-body { min-width: 0; }
+  .app .nt-actions { gap: 10px; }
+  .app .nt-item .nt-icon { flex: none; }
+  .app .nt-filter select { font-size: 16px !important; min-height: 44px; min-width: 0; }
+}
+
+/* Telefones e telas estreitas: cada registro conserva os dados e botões,
+   mas distribui as células verticalmente. Cabeçalho permanece disponível
+   para tecnologias assistivas e os papéis HTML são explicitados no JSX. */
+@media screen and (max-width: 700px) {
+  .app .main-content :is(.dashboard-header, .cfg-heading, .nt-page-head) {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .app .main-content :is(.dashboard-header > div:first-child, .cfg-heading > div:first-child, .nt-page-head > div:first-child) { width: 100%; }
+  .app .dashboard-header > button,
+  .app .nt-page-head > button { width: 100%; justify-content: center; }
+
+  .app .main-content :is(.stock-form-body, .stock-form-grid, .cfg-fields, .rel-filter-form, .wa-destino) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+
+  .app .stock-list-header { gap: 12px; margin-bottom: 15px; }
+  .app .stock-list-header > .stock-search,
+  .app .stock-list-header > .stock-filtros,
+  .app .stock-list-header .stock-filter,
+  .app .stock-list-header .stock-search,
+  .app .stock-list-header .com-select { width: 100%; }
+
+  .app .stock-filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; width: 100%; }
+  .app .stock-filtros :is(.stock-filter select,.com-select,.stock-search) { width: 100%; }
+  .app .stock-panel :is(.com-adicionar, .com-adicionar select, .com-adicionar button) { width: 100%; min-width: 0 !important; }
+  .app .com-adicionar select { flex: 1 1 100%; }
+  .app .com-total { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 12px; }
+  .app .com-total strong { font-size: clamp(16px, 4.2vw, 20px); }
+
+  .app .nx-responsive-cards {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border: 0;
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  .app .nx-responsive-cards > thead {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    display: block !important;
+  }
+
+  .app .nx-responsive-cards > tbody {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0;
+    padding: 0 0 2px;
+  }
+
+  .app .nx-responsive-cards > tbody > tr {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #dfe6f3;
+    border-radius: 14px;
+    padding: 11px 12px !important;
+    box-sizing: border-box;
+  }
+  .app .nx-responsive-cards > tbody > tr:hover { background: #fff; }
+
+  .app .nx-responsive-cards > tbody > tr > td {
+    display: grid !important;
+    grid-template-columns: minmax(88px, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 10px;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
+    padding: 8px 0 !important;
+    border: 0;
+    border-bottom: 1px solid #edf1f8;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box;
+  }
+
+  .app .nx-responsive-cards > tbody > tr > td:last-child { border-bottom: 0; }
+  .app .nx-responsive-cards .nx-card-label {
+    display: block !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    color: #65718f !important;
+    font-weight: 600;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    clip: auto !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .app .nx-responsive-cards .nx-card-value {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .app .nx-responsive-cards td[data-nx-primary],
+  .app .nx-responsive-cards td[data-nx-actions] {
+    grid-template-columns: minmax(0,1fr);
+    gap: 7px;
+  }
+  .app .nx-responsive-cards td[data-nx-primary] { padding-top: 2px !important; }
+  .app .nx-responsive-cards td[data-nx-primary] .nx-card-value {
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    color: #17294a;
+  }
+  .app .nx-responsive-cards td[data-nx-actions] .nx-card-value { text-align: left; }
+  .app .nx-responsive-cards td[data-nx-actions]:not(:has(button,a,input)) { display: none !important; }
+  .app .nx-responsive-cards :is(.com-nome, .stock-product-cell, .stock-product-name, .estorno-record) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .app .nx-responsive-cards .stock-product-cell { gap: 10px; }
+  .app .nx-responsive-cards .stock-thumb { flex: none; width: 48px; height: 48px; }
+  .app .nx-responsive-cards .stock-badge {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-align: left;
+    box-sizing: border-box;
+  }
+  .app .nx-responsive-cards .stock-actions,
+  .app .nx-responsive-cards .wa-table-actions {
+    display: flex;
+    flex-wrap: wrap !important;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+  }
+  .app .nx-responsive-cards .wa-table-actions > button,
+  .app .nx-responsive-cards td[data-nx-actions] .stock-btn-secondary { flex: 1 1 120px; justify-content: center; }
+
+  /* Os controles dos cards são as mesmas instâncias dos controles da
+     tabela desktop: não há duplicação de onClick, inputs ou submissão. */
+  .app .nx-responsive-cards .stock-actions > button.stock-icon-btn[title] {
+    display: inline-flex !important;
+    flex: 1 1 105px;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    padding: 8px 9px;
+    gap: 6px;
+    text-align: center;
+  }
+  .app .nx-responsive-cards .stock-actions > button.stock-icon-btn[title]::after {
+    content: attr(title);
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .app .nx-responsive-cards .stock-actions > button.stock-icon-btn svg { flex: none; }
+  .app .nx-responsive-cards.com-carrinho input,
+  .app .nx-responsive-cards.com-carrinho td:nth-child(2) input {
+    width: 100% !important;
+    min-height: 44px;
+    min-width: 0;
+    text-align: left;
+    padding: 10px;
+  }
+  .app .nx-responsive-cards.com-carrinho td[data-nx-actions] button {
+    display: inline-flex !important;
+    width: auto;
+    gap: 8px;
+    padding-inline: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+  .app .nx-responsive-cards.com-carrinho td[data-nx-actions] button::after {
+    content: "Remover";
+    font-size: 12px;
+  }
+
+  .app .rel-actions { width: 100%; }
+  .app .rel-actions button { padding: 10px 12px; flex: 1 1 135px; justify-content: center; width: auto !important; }
+  .app .rel-presets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
+  .app .rel-presets button { white-space: normal; width: 100%; }
+  .app .rel-group { width: 100%; flex-wrap: wrap; }
+  .app .rel-group select { flex: 1; }
+  .app .rel-filter-form > button { width: 100%; }
+
+  .app .meta-selects { display: grid; grid-template-columns: minmax(0,1fr); }
+  .app .meta-selects label { width: 100%; display: grid; gap: 6px; }
+  .app .meta-selects select { width: 100%; }
+  .app .meta-preset button, .app .meta-filter-actions button { flex: 1 1 auto; }
+  .app .meta-card-top { flex-wrap: wrap; }
+  .app .meta-card-top .stock-badge { max-width: 100%; white-space: normal; }
+  .app .meta-card-nexus { padding: 14px; }
+  .app .wa-actions, .app .wa-sale-actions { width: 100%; }
+  .app .wa-actions > *, .app .wa-sale-actions > * { flex: 1 1 130px; justify-content: center; }
+  .app .wa-edit-actions button { min-height: 44px; }
+  .app .cfg-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .app .cfg-tabs button { min-width: 0; width: 100%; padding: 10px 8px; overflow-wrap: anywhere; }
+  .app .cfg-tabs button svg { flex: none; }
+  .app .cfg-primary { width: 100%; }
+  .app .cfg-panel-head { gap: 10px; align-items: flex-start; }
+  .app .cfg-panel-icon { width: 40px; height: 40px; }
+  .app .cfg-steps { padding-left: 19px; overflow-wrap: anywhere; }
+  .app .nt-summary { grid-template-columns: minmax(0,1fr); }
+  .app .nt-toolbar { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .app .nt-tabs { width: 100%; gap: 5px; }
+  .app .nt-tabs button { flex: 1 1 auto; }
+  .app .nt-filter { width: 100%; }
+  .app .nt-filter select { width: 100%; }
+  .app .nt-item { padding: 13px 12px; gap: 10px; }
+  .app .nt-pagination > div { flex-wrap: wrap; }
+}
+
+@media screen and (max-width: 490px) {
+  .app > .main-content {
+    padding: max(12px, env(safe-area-inset-top, 0px))
+      max(12px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px)) !important;
+  }
+  .app .nt-topbar { grid-template-columns: 44px minmax(0,1fr) 44px; gap: 8px; margin-bottom: 19px; }
+  .app .nt-topbar .nx-menu-trigger,
+  .app .nt-topbar .nt-bell,
+  .app .nt-topbar .nt-search { height: 44px !important; }
+  .app .nt-topbar .nx-menu-trigger, .app .nt-topbar .nt-bell { width: 44px !important; }
+  .app .nt-topbar .nt-search { padding-inline: 8px; gap: 6px; }
+  .app .stats-grid, .app .stock-summary, .app .com-indicadores { gap: 9px !important; }
+  .app .main-content :is(.stat-card, .stock-summary-card) { padding: 11px !important; gap: 8px; }
+  .app .main-content :is(.stat-card,.stock-summary-card) .stat-icon { width: 30px !important; height: 30px !important; }
+  .app .main-content :is(.stock-panel, .painel, .cfg-panel, .wa-info-panel, .wa-composer) { padding: 13px !important; }
+  .app .stock-form-actions > button { flex: 1 1 100%; width: 100%; justify-content: center; }
+  .app .com-total { grid-template-columns: minmax(0,1fr); }
+  .app .com-total > div { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+  .app .com-total > div > strong { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .app .meta-card-top .stock-badge { margin-left: 0; }
+  .app .meta-numeros strong { font-size: 17px; }
+  .app .nt-menu-head, .app .nt-menu-tools { padding-inline: 12px; }
+  .app .nt-item .nt-icon { width: 35px; height: 35px; }
+  .app .nt-item .nt-icon svg { width: 18px; height: 18px; }
+  .app .cfg-toggle { padding: 12px; }
+  .app .cfg-profile { gap: 10px; }
+  .app .cfg-avatar { width: 48px; height: 48px; font-size: 23px; }
+}
+
+@media screen and (max-width: 380px) {
+  .app .stats-grid, .app .stock-summary, .app .com-indicadores { grid-template-columns: minmax(0,1fr) !important; }
+  .app .main-content :is(.stat-card,.stock-summary-card) { padding: 14px !important; }
+  .app .nx-responsive-cards > tbody > tr > td {
+    grid-template-columns: minmax(78px,.85fr) minmax(0,1.15fr);
+    gap: 8px;
+  }
+  .app .nx-responsive-cards td[data-nx-primary],
+  .app .nx-responsive-cards td[data-nx-actions] { grid-template-columns: minmax(0,1fr); }
+  .app .cfg-tabs { grid-template-columns: minmax(0,1fr); }
+  .app .cfg-tabs button { justify-content: flex-start; }
+}
+
+/* Login, recuperação e redefinição: a mesma tela e lógica existentes. */
+@media screen and (max-width: 960px) {
+  .auth-page {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      max(16px, env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px)) !important;
+    box-sizing: border-box;
+  }
+  .auth-page .auth-brand-panel { display: none !important; }
+  .auth-page .auth-main { width: 100%; min-width: 0; padding: 0 !important; }
+  .auth-page .auth-card {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: clamp(18px, 5vw, 32px) !important;
+    border-radius: 22px;
+    overflow-wrap: anywhere;
+  }
+  .auth-page .auth-mobile-brand { display: flex !important; visibility: visible !important; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .auth-page .auth-card h2 { font-size: 26px; line-height: 1.2; }
+  .auth-page .auth-form { min-width: 0; gap: 14px; }
+  .auth-page .auth-input-wrap { min-width: 0; height: 52px; box-sizing: border-box; }
+  .auth-page .auth-input-wrap input { font-size: 16px !important; min-width: 0; }
+  .auth-page :is(.auth-submit, .auth-link, .auth-eye) { min-height: 44px; }
+  .auth-page .auth-eye { flex: none; min-width: 44px; padding: 0; }
+  .auth-page .auth-description { margin: 10px 0 22px; }
+}
+
+@media screen and (max-width: 700px) {
+  .app .nx-responsive-cards td.estorno-muted { text-decoration: none; }
+  .app .nx-responsive-cards td.estorno-muted .nx-card-value { text-decoration: line-through; }
+}
+
+@media screen and (max-width: 960px) {
+  .auth-page .auth-mobile-brand .auth-logo {
+    color: #fff;
+    background: linear-gradient(135deg,#5785ff,#1745ed);
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 26px;
+    flex: none;
+  }
+}
+@media screen and (max-width: 700px) {
+  .app .nx-responsive-cards .stock-actions > button.stock-icon-btn.stock-archive::after {
+    content: "Arquivar";
+  }
+}

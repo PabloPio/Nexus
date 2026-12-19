@@ -1,0 +1,34 @@
+/* Controles de instalação e conectividade sem interferir nos módulos. */
+.nx-pwa-panel {min-width:0;}
+.nx-pwa-identity{display:flex;align-items:center;gap:15px;min-width:0;
+  background:#f7f9ff;border:1px solid #e2e8fb;border-radius:15px;padding:15px;margin-bottom:18px}
+.nx-pwa-app-icon{width:64px;height:64px;object-fit:contain;flex:none}
+.nx-pwa-identity>div{min-width:0;overflow-wrap:anywhere}
+.nx-pwa-identity strong{font-size:20px;color:#17294a;font-weight:750}
+.nx-pwa-identity p{font-size:13px;color:#65718f;margin:3px 0 0}
+.nx-pwa-install{margin:0 0 12px;min-height:44px;justify-content:center;gap:8px}
+.nx-pwa-instructions{font-size:13px;color:#526483;line-height:1.6;margin:10px 0 16px;overflow-wrap:anywhere}
+.nx-pwa-steps{border-top:1px solid #edf0f7;margin:18px 0;padding-top:16px}
+.nx-pwa-steps h3{font-size:15px;color:#23375c;margin:0 0 10px}
+.nx-pwa-steps ul{font-size:13px;line-height:1.7;color:#526483;padding-left:20px;margin:0}
+.nx-pwa-steps li+li{margin-top:8px}
+.nx-pwa-feedback{display:flex;align-items:flex-start;gap:10px;line-height:1.6;overflow-wrap:anywhere}
+.nx-pwa-feedback svg{flex:none;margin-top:2px}
+.nx-pwa-ok{border:1px solid #cfe9df;background:#e8f8f2;color:#16774e;border-radius:12px;padding:12px 14px;font-size:13px}
+.nx-pwa-network{display:flex;align-items:flex-start;gap:9px;padding:12px 14px;border-radius:13px;
+  margin:0 0 16px;border:1px solid;font-size:13px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.nx-pwa-network>svg{flex:none;margin-top:3px}
+.nx-pwa-network>div{flex:1;min-width:0}
+.nx-pwa-network strong{font-weight:700;display:block}
+.nx-pwa-network p{margin:3px 0 0}
+.nx-pwa-network-off{color:#8a5615;background:#fff4dd;border-color:#f0dbae}
+.nx-pwa-network-on{color:#176b50;background:#e8f8f0;border-color:#cde8db}
+.nx-pwa-network button{display:grid;place-items:center;flex:none;width:44px;height:44px;color:inherit;
+background:transparent;border:0;border-radius:8px;cursor:pointer}
+.nx-pwa-network button:focus-visible,.nx-pwa-install:focus-visible{outline:2px solid #4267ed;outline-offset:2px}
+@media screen and (max-width:700px){
+ .nx-pwa-install{width:100%}
+ .nx-pwa-identity{padding:12px}
+ .nx-pwa-app-icon{width:54px;height:54px}
+}
+@media print{.nx-pwa-network{display:none!important}}
