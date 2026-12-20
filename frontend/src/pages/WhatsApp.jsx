@@ -3,6 +3,7 @@ import { MessageCircle, Clock, Wallet, CalendarDays, AlertTriangle, RefreshCw } 
 import { comercialApi, dataBR, hoje, normalizar, real } from '../services/comercialApi';
 import { useConsulta, Indicadores, Busca, Aviso, Vazio } from '../components/ComercialUI';
 import CompositorWhatsApp from '../components/CompositorWhatsApp';
+import WhatsAppAutomacao from '../components/WhatsAppAutomacao';
 import { listarPendente, telefoneValido } from '../services/whatsapp.mjs';
 import '../styles/whatsapp.css';
 
@@ -27,6 +28,7 @@ export default function WhatsApp({setPagina}){
             <div><span className="sobretitulo">CRÉDITO E GESTÃO</span><h1>WhatsApp</h1><p className="dashboard-subtitulo">Organize seus contatos e lembretes de fiados em aberto.</p></div>
             <button type="button" className="stock-btn-secondary" disabled={q.carregando||!!painel} onClick={q.recarregar}><RefreshCw size={17}/> Atualizar</button>
         </section>
+        <WhatsAppAutomacao/>
         <Indicadores itens={[
           {titulo:'Fiados em aberto',valor:disponivel?String(pendentes.length):'—',descricao:disponivel?real(pendentes.reduce((s,v)=>s+Number(v.saldo_devedor),0))+' a receber':'',Icone:Wallet},
           {titulo:'Fiados atrasados',valor:disponivel?String(atrasados.length):'—',descricao:disponivel?real(atrasados.reduce((s,v)=>s+Number(v.saldo_devedor),0))+' vencidos':'',Icone:Clock,cor:'vermelho'},
@@ -51,6 +53,7 @@ export default function WhatsApp({setPagina}){
                 })}
              </tbody></table></div>}
         </section>
-        <p className="wa-note">Não há disparos, agendamento automático nem confirmação de entrega. Você escolhe cada conversa e envia manualmente no WhatsApp.</p>
+        <p className="wa-note">Os botões de cobrança e lembrete acima abrem mensagens manuais. A automação e seus status são gerenciados no painel WhatsApp automático.</p>
     </div>;
 }
+

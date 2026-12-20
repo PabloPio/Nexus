@@ -22,6 +22,8 @@ const configuracaoRoutes = require('./routes/configuracaoRoutes');
 const buscaRoutes = require('./routes/buscaRoutes');
 const {origemAutorizada} = require('./utils/origem');
 const { exigirAutenticacao } = require('./middlewares/autenticacao');
+const comercialModel = require('./models/comercialModel');
+const whatsappCloud = require('./routes/whatsappCloudRoutes').criarRotas({pool,comercial:comercialModel});
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -34,6 +36,9 @@ const FRONTEND_URL = new URL(process.env.FRONTEND_URL || 'http://localhost:5173'
 
 app.disable('x-powered-by');
 app.use(helmet());
+// Integrações externas: sem cookie; HMAC da Meta ou segredo exclusivo do agendador.
+// O webhook precisa dos bytes originais, antes do parser JSON e da proteção de origem do navegador.
+app.use('/integracoes/whatsapp', whatsappCloud.externa);
 // Não permita armazenamento de respostas privadas, inclusive erros de autenticação.
 app.use('/api', (req,res,next)=>{
     res.set('Cache-Control','no-store');
@@ -77,6 +82,7 @@ app.use('/api/metas', exigirAutenticacao, metaRoutes);
 app.use('/api/notificacoes', exigirAutenticacao, notificacaoRoutes);
 app.use('/api/configuracoes', exigirAutenticacao, configuracaoRoutes);
 app.use('/api/busca', exigirAutenticacao, buscaRoutes);
+app.use('/api/whatsapp-cloud', exigirAutenticacao, whatsappCloud.privada);
 
 // As futuras rotas de dados devem usar exigirAutenticacao.
 // Exemplo: app.use('/api/produtos', exigirAutenticacao, produtosRoutes);
@@ -173,3 +179,4 @@ async function iniciarServidor() {
 }
 
 iniciarServidor();
+

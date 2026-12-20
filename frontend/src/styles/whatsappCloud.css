@@ -1,0 +1,15 @@
+.wa-cloud-panel{display:grid;gap:16px;margin-bottom:20px}
+.wa-cloud-head,.wa-cloud-state{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wa-cloud-head h2,.wa-cloud-section h3{margin:0}
+.wa-cloud-state{justify-content:flex-start;font-size:.85rem}
+.wa-cloud-panel>.wa-primary,.wa-cloud-panel>.stock-btn-secondary,.wa-cloud-consent>button{justify-self:start}
+.wa-cloud-section{border-top:1px solid rgba(120,140,160,.25);padding-top:16px;display:grid;gap:10px;min-width:0}
+.wa-cloud-section h3{display:flex;align-items:center;gap:6px}
+.wa-cloud-consent{display:grid;gap:10px;min-width:0}
+.wa-cloud-consent p,.wa-cloud-panel .wa-note{margin:0}
+.wa-cloud-list{max-height:360px;overflow:auto;display:grid;gap:8px;min-width:0}
+.wa-cloud-list article{padding:12px;border:1px solid rgba(120,140,160,.25);border-radius:12px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;overflow-wrap:anywhere}
+.wa-cloud-list article div{min-width:0}
+.wa-cloud-list small{display:block;opacity:.75;margin-top:4px}
+.wa-cloud-list p{margin:5px 0;white-space:pre-wrap}
+@media(max-width:600px){.wa-cloud-panel>.wa-primary,.wa-cloud-panel>.stock-btn-secondary,.wa-cloud-consent>button{width:100%}.wa-cloud-head>button{width:100%}}
