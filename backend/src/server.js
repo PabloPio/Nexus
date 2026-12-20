@@ -2,6 +2,10 @@ const path = require('node:path');
 
 require('dotenv').config();
 
+if (!process.env.FRONTEND_URL && process.env.RENDER_EXTERNAL_URL) {
+    process.env.FRONTEND_URL = process.env.RENDER_EXTERNAL_URL;
+}
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
