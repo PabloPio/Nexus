@@ -1,0 +1,33 @@
+name: Nexus WhatsApp programado
+on:
+  schedule:
+    # 09h17–19h17 em Brasília, todos os dias; execução sujeita à fila do GitHub.
+    - cron: '17 12-22 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: nexus-whatsapp-job
+  cancel-in-progress: false
+jobs:
+  processar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      WA_JOB_TOKEN: ${{ secrets.WA_JOB_TOKEN }}
+    steps:
+      - name: Processar lote de mensagens autorizadas
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${WA_JOB_TOKEN:-}" ]; then
+            echo "Agendamento desativado: configure o secret WA_JOB_TOKEN."
+            exit 0
+          fi
+          # Não registrar cabeçalho nem corpo. Não repetir automaticamente POST:
+          # o servidor pode estar ativo mesmo se a conexão for interrompida.
+          curl --silent --show-error --fail --max-time 240 \
+            --request POST \
+            --header "Authorization: Bearer ${WA_JOB_TOKEN}" \
+            --output /dev/null \
+            "https://nexus-nc2e.onrender.com/integracoes/whatsapp/processar"
+          echo "Solicitação concluída."
